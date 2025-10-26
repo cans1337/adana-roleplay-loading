@@ -1,0 +1,891 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1a0000, #330000, #4d0000, #660000);
+    overflow: hidden;
+    height: 100vh;
+    color: #ffffff;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(0, 0, 0, 0.3) 0%, transparent 50%);
+    z-index: 1;
+}
+
+/* Loading Container */
+.loading-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 2;
+}
+
+/* Background Animation */
+.background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Palm Trees */
+.palm-trees {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.palm-tree {
+    position: absolute;
+    bottom: 0;
+    animation: palmSway 4s ease-in-out infinite;
+}
+
+.palm-1 {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.palm-2 {
+    left: 60%;
+    animation-delay: 1s;
+}
+
+.palm-3 {
+    left: 85%;
+    animation-delay: 2s;
+}
+
+.trunk {
+    width: 20px;
+    height: 200px;
+    background: linear-gradient(to right, #8B4513, #A0522D);
+    margin: 0 auto;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.leaves {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+}
+
+.leaf {
+    position: absolute;
+    width: 60px;
+    height: 8px;
+    background: linear-gradient(45deg, #228B22, #32CD32);
+    border-radius: 0 50% 50% 0;
+    transform-origin: left center;
+    animation: leafSway 3s ease-in-out infinite;
+}
+
+.leaf-1 {
+    transform: rotate(0deg);
+    animation-delay: 0s;
+}
+
+.leaf-2 {
+    transform: rotate(90deg);
+    animation-delay: 0.5s;
+}
+
+.leaf-3 {
+    transform: rotate(180deg);
+    animation-delay: 1s;
+}
+
+.leaf-4 {
+    transform: rotate(270deg);
+    animation-delay: 1.5s;
+}
+
+@keyframes palmSway {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(2deg);
+    }
+    75% {
+        transform: rotate(-2deg);
+    }
+}
+
+@keyframes leafSway {
+    0%, 100% {
+        transform: rotate(var(--rotation, 0deg)) scale(1);
+    }
+    50% {
+        transform: rotate(var(--rotation, 0deg)) scale(1.1);
+    }
+}
+
+/* City Skyline */
+.city-skyline {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 1;
+}
+
+.building {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(to top, #000000, #1a0000);
+    border: 1px solid #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.building-1 {
+    left: 0;
+    width: 80px;
+    height: 120px;
+    animation: buildingGlow 3s ease-in-out infinite;
+}
+
+.building-2 {
+    left: 100px;
+    width: 60px;
+    height: 100px;
+    animation: buildingGlow 3s ease-in-out infinite 0.5s;
+}
+
+.building-3 {
+    left: 200px;
+    width: 100px;
+    height: 140px;
+    animation: buildingGlow 3s ease-in-out infinite 1s;
+}
+
+.building-4 {
+    right: 0;
+    width: 70px;
+    height: 110px;
+    animation: buildingGlow 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes buildingGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+    }
+}
+
+.floating-shapes {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff0000, #cc0000, #990000, #660000);
+    opacity: 0.2;
+    animation: float 6s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.shape-1 {
+    width: 80px;
+    height: 80px;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 120px;
+    height: 120px;
+    top: 60%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.shape-3 {
+    width: 60px;
+    height: 60px;
+    top: 30%;
+    right: 30%;
+    animation-delay: 2s;
+}
+
+.shape-4 {
+    width: 100px;
+    height: 100px;
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 3s;
+}
+
+.shape-5 {
+    width: 90px;
+    height: 90px;
+    top: 10%;
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.shape-6 {
+    width: 70px;
+    height: 70px;
+    bottom: 30%;
+    right: 40%;
+    animation-delay: 5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+}
+
+/* Main Content */
+.loading-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 600px;
+    padding: 20px;
+}
+
+/* Logo Section */
+.logo-section {
+    margin-bottom: 40px;
+}
+
+.logo-container {
+    position: relative;
+    display: inline-block;
+}
+
+.logo-spinner {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff0000, #cc0000, #990000, #660000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: logoRotate 3s linear infinite;
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+.logo-spinner::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff0000, #cc0000, #990000, #660000);
+    filter: blur(20px);
+    opacity: 0.5;
+    animation: logoGlow 2s ease-in-out infinite alternate;
+}
+
+.logo-inner {
+    width: 100px;
+    height: 100px;
+    background: #000000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    position: relative;
+    border: 2px solid #ff0000;
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: 900;
+    background: linear-gradient(45deg, #ff0000, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textPulse 1.5s ease-in-out infinite;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+@keyframes logoRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes logoGlow {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.8; }
+}
+
+@keyframes textPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Loading Animation */
+.loading-animation {
+    margin-bottom: 30px;
+}
+
+.spinner-container {
+    margin-bottom: 20px;
+}
+
+.spinner {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+}
+
+.spinner-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top: 3px solid #ff0000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.spinner-ring:nth-child(2) {
+    border-top-color: #cc0000;
+    animation-delay: 0.2s;
+    animation-duration: 1.2s;
+}
+
+.spinner-ring:nth-child(3) {
+    border-top-color: #990000;
+    animation-delay: 0.4s;
+    animation-duration: 1.4s;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Progress Bar */
+.progress-container {
+    position: relative;
+    margin-top: 20px;
+}
+
+.progress-bar {
+    width: 300px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #cc0000, #990000);
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.progress-text {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ff0000;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+/* Loading Messages */
+.loading-messages {
+    margin-bottom: 30px;
+    min-height: 30px;
+}
+
+.message-container {
+    position: relative;
+}
+
+.message {
+    font-size: 18px;
+    font-weight: 400;
+    color: #ffffff;
+    opacity: 0;
+    animation: messageFade 0.5s ease-in-out forwards;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes messageFade {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Game Info */
+.game-info {
+    margin-bottom: 20px;
+}
+
+.game-title {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(45deg, #ff0000, #ffffff, #ff0000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+.game-subtitle {
+    font-size: 16px;
+    color: #ff6666;
+    font-weight: 400;
+    opacity: 0.9;
+    text-shadow: 0 0 10px rgba(255, 102, 102, 0.3);
+}
+
+@keyframes titleGlow {
+    0% { text-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+    100% { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8); }
+}
+
+/* Particle Effects */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ff0000;
+    border-radius: 50%;
+    animation: particleFloat 4s linear infinite;
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+}
+
+.particle:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+    left: 20%;
+    animation-delay: 0.5s;
+}
+
+.particle:nth-child(3) {
+    left: 30%;
+    animation-delay: 1s;
+}
+
+.particle:nth-child(4) {
+    left: 40%;
+    animation-delay: 1.5s;
+}
+
+.particle:nth-child(5) {
+    left: 50%;
+    animation-delay: 2s;
+}
+
+.particle:nth-child(6) {
+    left: 60%;
+    animation-delay: 2.5s;
+}
+
+.particle:nth-child(7) {
+    left: 70%;
+    animation-delay: 3s;
+}
+
+.particle:nth-child(8) {
+    left: 80%;
+    animation-delay: 3.5s;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Admin Panel */
+.admin-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ff0000;
+    border-radius: 15px;
+    padding: 20px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+    animation: adminSlideIn 0.5s ease-out;
+}
+
+.admin-header {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ff0000;
+    padding-bottom: 15px;
+}
+
+.admin-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ff0000;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.admin-subtitle {
+    font-size: 14px;
+    color: #ff6666;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.admin-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 12px;
+    transition: all 0.3s ease;
+    animation: cardFloat 3s ease-in-out infinite;
+}
+
+.admin-card:nth-child(1) { animation-delay: 0s; }
+.admin-card:nth-child(2) { animation-delay: 0.5s; }
+.admin-card:nth-child(3) { animation-delay: 1s; }
+.admin-card:nth-child(4) { animation-delay: 1.5s; }
+.admin-card:nth-child(5) { animation-delay: 2s; }
+
+.admin-card:hover {
+    background: rgba(255, 0, 0, 0.2);
+    border-color: #ff0000;
+    transform: translateX(-5px);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+.admin-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #ff0000, #cc0000);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    animation: avatarPulse 2s ease-in-out infinite;
+}
+
+.avatar-icon {
+    font-size: 18px;
+    animation: iconRotate 4s linear infinite;
+}
+
+.admin-info {
+    flex: 1;
+}
+
+.admin-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2px;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.admin-role {
+    font-size: 12px;
+    color: #ff6666;
+    margin-bottom: 4px;
+    font-weight: 400;
+}
+
+.admin-status {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.admin-status.online {
+    background: rgba(0, 255, 0, 0.2);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    animation: statusBlink 2s ease-in-out infinite;
+}
+
+@keyframes adminSlideIn {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes avatarPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    }
+}
+
+@keyframes iconRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes statusBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Sound Toggle */
+.sound-toggle {
+    position: fixed;
+    top: 20px;
+    right: 340px;
+    z-index: 100;
+}
+
+.sound-btn {
+    background: rgba(255, 0, 0, 0.1);
+    border: 2px solid #ff0000;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    color: #ff0000;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.sound-btn:hover {
+    background: rgba(255, 0, 0, 0.2);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .loading-content {
+        padding: 10px;
+        max-width: 90%;
+    }
+    
+    .logo-spinner {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .logo-inner {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .logo-text {
+        font-size: 16px;
+    }
+    
+    .game-title {
+        font-size: 24px;
+    }
+    
+    .progress-bar {
+        width: 250px;
+    }
+    
+    .message {
+        font-size: 16px;
+    }
+    
+    .admin-panel {
+        width: 250px;
+        right: 10px;
+        top: 10px;
+    }
+    
+    .sound-toggle {
+        right: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-spinner {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .logo-inner {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .logo-text {
+        font-size: 14px;
+    }
+    
+    .game-title {
+        font-size: 20px;
+    }
+    
+    .progress-bar {
+        width: 200px;
+    }
+    
+    .admin-panel {
+        width: 200px;
+        right: 5px;
+        top: 5px;
+        padding: 15px;
+    }
+    
+    .admin-card {
+        padding: 8px;
+    }
+    
+    .admin-avatar {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .avatar-icon {
+        font-size: 14px;
+    }
+    
+    .admin-name {
+        font-size: 12px;
+    }
+    
+    .admin-role {
+        font-size: 10px;
+    }
+    
+    .admin-status {
+        font-size: 9px;
+    }
+    
+    .sound-toggle {
+        right: 220px;
+    }
+}
